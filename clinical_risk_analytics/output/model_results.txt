@@ -1,0 +1,77 @@
+=== Regression Model Results (Simulated Data) ===
+
+=== Model Summary: Simple Linear ===
+Formula: Biomarker_A ~ Age
+Coefficients and 95% Confidence Intervals:
+  (Intercept)         : Est =  51.2966, p = 0.0000, CI = [ 48.4024,  54.1907]
+  Age                 : Est =  -0.0109, p = 0.6732, CI = [ -0.0616,   0.0398]
+R-squared: 2e-04
+
+----------------------------------------
+
+
+=== Model Summary: Multiple Linear ===
+Formula: Biomarker_A ~ Age + BMI + Treatment + Disease_Severity
+Coefficients and 95% Confidence Intervals:
+  (Intercept)         : Est =  47.9660, p = 0.0000, CI = [ 43.3983,  52.5336]
+  Age                 : Est =  -0.0116, p = 0.6087, CI = [ -0.0561,   0.0329]
+  BMI                 : Est =   0.0893, p = 0.2029, CI = [ -0.0482,   0.2268]
+  TreatmentTreatment_B: Est =   4.6964, p = 0.0000, CI = [  3.3924,   6.0005]
+  Disease_Severity.L  : Est =  10.2714, p = 0.0000, CI = [  9.0147,  11.5282]
+  Disease_Severity.Q  : Est =   2.4083, p = 0.0000, CI = [  1.3087,   3.5080]
+R-squared: 0.2342
+
+----------------------------------------
+
+
+=== Model Summary: Logistic Regression ===
+Formula: Hospitalised ~ Age + BMI + Disease_Severity + Comorbidity_Count +      Biomarker_A + Treatment
+Coefficients and 95% Confidence Intervals:
+  (Intercept)         : Est =  -2.8920, p = 0.0001, CI = [ -4.3791,  -1.4350]
+  Age                 : Est =   0.0067, p = 0.3263, CI = [ -0.0067,   0.0201]
+  BMI                 : Est =   0.0067, p = 0.7215, CI = [ -0.0303,   0.0439]
+  Disease_Severity.L  : Est =   1.1379, p = 0.0000, CI = [  0.7672,   1.5212]
+  Disease_Severity.Q  : Est =   0.0085, p = 0.9544, CI = [ -0.2827,   0.3013]
+  Comorbidity_Count   : Est =   0.3101, p = 0.0000, CI = [  0.1979,   0.4240]
+  Biomarker_A         : Est =   0.0034, p = 0.6931, CI = [ -0.0134,   0.0201]
+  TreatmentTreatment_B: Est =  -0.2555, p = 0.1603, CI = [ -0.6139,   0.1005]
+AIC: 838.65
+Null Deviance: 918.09
+Residual Deviance: 822.65
+
+----------------------------------------
+
+
+=== Model Summary: Poisson Regression ===
+Formula: Adverse_Events ~ Age + Treatment + Disease_Severity + Comorbidity_Count
+Coefficients and 95% Confidence Intervals:
+  (Intercept)         : Est =  -3.7138, p = 0.0000, CI = [ -4.2370,  -3.2057]
+  Age                 : Est =   0.0357, p = 0.0000, CI = [  0.0272,   0.0443]
+  TreatmentTreatment_B: Est =   0.0752, p = 0.5061, CI = [ -0.1460,   0.2980]
+  Disease_Severity.L  : Est =   0.3014, p = 0.0016, CI = [  0.1129,   0.4887]
+  Disease_Severity.Q  : Est =   0.3315, p = 0.0009, CI = [  0.1381,   0.5309]
+  Comorbidity_Count   : Est =   0.1612, p = 0.0000, CI = [  0.0973,   0.2241]
+AIC: 1293.61
+Null Deviance: 945.06
+Residual Deviance: 751.98
+
+----------------------------------------
+
+
+
+=== Survival Analysis Results (Simulated Data) ===
+
+Survival Analysis Summary:
+-------------------------
+Median Survival Times:
+Call: survfit(formula = surv_formula, data = data)
+
+                      n events median 0.95LCL 0.95UCL
+Risk_Group=Low      413     22     NA      NA      NA
+Risk_Group=Moderate 430     51     NA      NA      NA
+Risk_Group=High     157     48    973     915      NA
+
+Log-rank Test:
+Chi-squared statistic: 49.62
+Degrees of Freedom: 2
+p-value: < 0.001
